@@ -1,6 +1,11 @@
 -- This script will be run automatically by the source-db container on its first start.
--- It creates the necessary table for Debezium to monitor.
 
+-- Set the Write-Ahead Log (WAL) level to 'logical'
+-- This is MANDATORY for Debezium to capture changes.
+-- This command is run first to configure the system.
+ALTER SYSTEM SET wal_level = 'logical';
+
+-- Create the table for Debezium to monitor
 CREATE TABLE test_observation_report (
     id SERIAL PRIMARY KEY,
     lifecycle_state VARCHAR(20),
@@ -20,3 +25,5 @@ CREATE TABLE test_observation_report (
     attachments TEXT,
     notes_log TEXT
 );
+
+
