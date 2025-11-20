@@ -1,3 +1,6 @@
+### To run
+`docker compose up --build --force-recreate`
+
 Sample insert into `source-db`
 
 ```
